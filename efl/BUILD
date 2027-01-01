@@ -1,7 +1,8 @@
 # let efl detect g++ on its own to stop it from complaining
 unset CXX &&
 
-export CFLAGS="$CFLAGS -fvisibility=hidden"
+# the bundled rg_etc code defines its own bool, which C23 does not allow
+export CFLAGS="$CFLAGS -fvisibility=hidden -std=gnu17"
 
 # Check that CPPWRAPPER is enabled in poppler or abort build
 if in_depends $MODULE poppler && ! [[ "$(get_config $DEPENDS_CONFIG/poppler CPPWRAPPER)" =~ ^y$ ]]; then
@@ -17,6 +18,7 @@ OPTS+="--prefix=/usr \
        -Dnetwork-backend=connman \
        -Devas-loaders-disabler=json,avif,heif,jxl \
        -Dbindings= \
+       -Dlua-interpreter=luajit \
        -Dbuild-examples=false \
        -Dbuild-tests=false \
        -Decore-imf-loaders-disabler=xim,ibus,scim"
